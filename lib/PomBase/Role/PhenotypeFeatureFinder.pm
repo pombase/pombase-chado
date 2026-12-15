@@ -143,6 +143,11 @@ sub get_genotype {
     $self->genotype_cache()->get($genotype_name, $genotype_background, $alleles);
 
   if ($cached_genotype) {
+    if ($genotype_comment) {
+      $self->store_featureprop($cached_genotype, 'genotype_comment',
+                               $genotype_comment);
+    }
+
     return $cached_genotype;
   }
 
